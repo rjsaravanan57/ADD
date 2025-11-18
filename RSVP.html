@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event Landing Page</title>
+</head>
+<body>
+
+  <h1>Campus Fest 2025</h1>
+  <h2>Welcome to Our Annual College Event</h2>
+  <p>
+    Join us for an exciting day filled with workshops, tech talks, cultural performances,
+    and fun competitions! Everyone is invited to participate and celebrate creativity and innovation.
+  </p>
+
+  <hr>
+
+  <h3>About the Event</h3>
+  <p>
+    Campus Fest 2025 brings together students, teachers, and industry experts to collaborate
+    on innovative ideas and showcase their talents.
+  </p>
+
+  <h3>Event Schedule</h3>
+  <ul>
+    <li>9:00 AM - Opening Ceremony</li>
+    <li>10:30 AM - Technical Workshops</li>
+    <li>2:00 PM - Cultural Events</li>
+    <li>6:00 PM - Award Ceremony</li>
+  </ul>
+
+  <hr>
+
+  <h3>RSVP Form</h3>
+  <form id="rsvpForm">
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email">Email Address:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="role">I am a:</label><br>
+    <select id="role" name="role">
+      <option>Student</option>
+      <option>Faculty</option>
+      <option>Guest</option>
+    </select><br><br>
+
+    <label for="message">Message (optional):</label><br>
+    <textarea id="message" name="message" rows="3" cols="30"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="feedback"></p>
+
+  <script>
+    // Simple JavaScript form submission handler
+    document.getElementById("rsvpForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var role = document.getElementById("role").value;
+
+      if (name === "" || email === "") {
+        document.getElementById("feedback").innerText = "Please fill in all required fields.";
+      } else {
+        document.getElementById("feedback").innerText =
+          "Thank you, " + name + "! Your RSVP as a " + role + " has been received.";
+        document.getElementById("rsvpForm").reset();
+      }
+    });
+  </script>
+
+  <hr>
+  <footer>
+    <p>© 2025 Campus Fest | Contact: info@collegefest.com</p>
+  </footer>
+
+</body>
+</html>
